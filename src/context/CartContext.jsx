@@ -96,6 +96,10 @@ function CartProvider({ children }) {
     )
   }
 
+  function clearCart() {
+    setItems([])
+  }
+
   const itemCount = items.reduce((total, item) => total + item.quantity, 0)
   const subtotal = items.reduce(
     (total, item) => total + mealPrices.get(item.mealId) * item.quantity,
@@ -107,6 +111,7 @@ function CartProvider({ children }) {
       value={{
         addToCart,
         changeQuantity,
+        clearCart,
         itemCount,
         items,
         removeFromCart,

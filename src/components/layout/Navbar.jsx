@@ -10,7 +10,7 @@ const navLinks = [
   { label: 'About Us', to: '/#about' },
 ]
 
-function Navbar() {
+function Navbar({ onCartClick }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { itemCount } = useCart()
 
@@ -94,9 +94,11 @@ function Navbar() {
                 itemCount === 1 ? 'item' : 'items'
               }`}
               className="w-full md:w-auto"
-              onClick={closeMenu}
+              onClick={() => {
+                closeMenu()
+                onCartClick()
+              }}
               size="small"
-              to="/cart"
             >
               <svg
                 aria-hidden="true"

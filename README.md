@@ -1,8 +1,8 @@
 # ChopNow
 
 ChopNow is a React food-delivery interface built with Vite. Phase 1's homepage
-and Phase 2's local menu and restaurant listings are in place. Phase 3 is
-underway with a client-side cart.
+and Phase 2's local menu and restaurant listings are in place. Phase 3 includes
+a client-side cart and demo checkout.
 
 ## Getting started
 
@@ -30,6 +30,7 @@ src/
   data/
     meals.js             Sample meal data shared by the homepage and menu
     restaurants.js       Sample restaurant data shared by the homepage and listing
+    pricing.js           Shared sample delivery fee
   context/
     CartContext.jsx      Cart state and localStorage persistence
   utils/
@@ -40,6 +41,8 @@ src/
     FoodCard.jsx         Reusable featured meal card
     RestaurantCard.jsx  Reusable restaurant card
     SectionHeading.jsx   Shared heading layout for homepage sections
+    cart/
+      CartDrawer.jsx    Cart drawer that opens over the current page
     home/
       CategorySection.jsx      Data-driven food category grid
       FeaturedMealsSection.jsx Static sample meals and featured-food grid
@@ -50,7 +53,7 @@ src/
       Footer.jsx         Shared site footer
       Navbar.jsx         Shared site navigation
   pages/
-    CartPage.jsx           Cart items, quantities, and subtotal
+    CheckoutPage.jsx       Delivery form, order summary, and demo confirmation
     ExploreFoodPage.jsx    Menu with local search and category filters
     HomePage.jsx           Homepage sections
     RestaurantsPage.jsx    Restaurant list with local search and cuisine filters
@@ -69,11 +72,14 @@ vite.config.js           Vite, React, and Tailwind plugin configuration
 - `tailwindcss` provides utility CSS classes; `@tailwindcss/vite` connects it to
   Vite.
 - `react-router-dom` provides client-side navigation for the homepage, menu,
-  restaurant, and cart routes.
+  restaurant, cart, and checkout routes.
 - `oxlint` runs the project's code-quality checks.
 
 ## Phase 2: Food menu
 
 Explore Food and Restaurants use local sample data. Their search and filter
 controls run in the browser. The cart is client-side and persists in
-localStorage; API integration and checkout are not connected yet.
+localStorage. Checkout shows a sample delivery fee and local confirmation;
+customer details and orders are not sent to a server or persisted in browser
+storage, and payments are not processed. API integration remains for a later
+phase.
