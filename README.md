@@ -28,9 +28,12 @@ src/
   assets/                Images and other imported assets
   components/
     CategoryCard.jsx     Reusable food category card
+    FoodCard.jsx         Reusable featured meal card
+    SectionHeading.jsx   Shared heading layout for homepage sections
     home/
-      CategorySection.jsx  Data-driven food category grid
-      HeroSection.jsx     Homepage headline, search-bar visual, and food image
+      CategorySection.jsx      Data-driven food category grid
+      FeaturedMealsSection.jsx Static sample meals and featured-food grid
+      HeroSection.jsx          Homepage headline, search-bar visual, and food image
     layout/
       Navbar.jsx         Shared site navigation
   App.jsx                Main page composition

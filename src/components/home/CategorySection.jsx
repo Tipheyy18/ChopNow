@@ -1,4 +1,5 @@
 import CategoryCard from '../CategoryCard.jsx'
+import SectionHeading from '../SectionHeading.jsx'
 
 const categories = [
   { name: 'Rice', icon: '🍚', description: 'Comfort in every bowl' },
@@ -17,21 +18,12 @@ function CategorySection() {
       id="explore-food"
     >
       <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
-        <div className="mb-8 max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange-700">
-            Find your favourite
-          </p>
-          <h2
-            className="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
-            id="categories-title"
-          >
-            What are you craving?
-          </h2>
-          <p className="mt-3 leading-7 text-stone-600">
-            Start with a favourite and find something delicious nearby.
-          </p>
-        </div>
-
+        <SectionHeading
+          description="Start with a favourite and find something delicious nearby."
+          eyebrow="Find your favourite"
+          id="categories-title"
+          title="What are you craving?"
+        />
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((category) => (
             <CategoryCard key={category.name} {...category} />
