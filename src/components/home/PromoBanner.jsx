@@ -24,7 +24,7 @@ function PromoBanner() {
           </p>
           <Button
             className="mt-7"
-            to="/#explore-food"
+            to="/explore-food"
             variant="light"
           >
             Explore meals

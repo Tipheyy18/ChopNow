@@ -56,7 +56,7 @@ function HeroSection() {
         </div>
         <Button
           className="mt-5"
-          to="/#explore-food"
+          to="/explore-food"
           variant="dark"
         >
           Explore food

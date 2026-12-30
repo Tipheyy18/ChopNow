@@ -1,35 +1,6 @@
 import FoodCard from '../FoodCard.jsx'
 import SectionHeading from '../SectionHeading.jsx'
-
-const featuredMeals = [
-  {
-    name: 'Smoky Jollof Rice',
-    description: 'Smoky party jollof served with tender grilled chicken.',
-    price: '₦4,500',
-    restaurant: 'Mama T’s Kitchen',
-    image:
-      'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'A colourful bowl of rice served with fresh ingredients',
-  },
-  {
-    name: 'Classic Smash Burger',
-    description: 'A juicy beef patty, melted cheese, and crisp lettuce.',
-    price: '₦5,200',
-    restaurant: 'Stack House',
-    image:
-      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'A freshly made burger with lettuce and tomato',
-  },
-  {
-    name: 'Wood-Fired Pepperoni',
-    description: 'A golden crust topped with tomato, cheese, and pepperoni.',
-    price: '₦6,000',
-    restaurant: 'Crust & Co.',
-    image:
-      'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85',
-    imageAlt: 'A freshly baked pizza topped with pepperoni',
-  },
-]
+import { featuredMeals } from '../../data/meals.js'
 
 function FeaturedMealsSection() {
   return (
