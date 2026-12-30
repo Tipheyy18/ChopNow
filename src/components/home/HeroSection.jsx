@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom'
+import Button from '../Button.jsx'
 
 function HeroSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
+      className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
     >
-      <div>
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-orange-800">
+      <div className="min-w-0">
+        <p className="mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full bg-orange-100 px-4 py-2 text-sm font-semibold text-orange-800">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange-600" />
           GOOD FOOD FROM LOCAL KITCHENS
         </p>
@@ -54,9 +54,10 @@ function HeroSection() {
             Search
           </button>
         </div>
-        <Link
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-stone-900 px-6 py-3 font-semibold text-white transition hover:bg-stone-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900"
+        <Button
+          className="mt-5"
           to="/#explore-food"
+          variant="dark"
         >
           Explore food
           <svg
@@ -73,10 +74,10 @@ function HeroSection() {
               strokeWidth="1.8"
             />
           </svg>
-        </Link>
+        </Button>
       </div>
 
-      <div className="relative mx-auto w-full max-w-xl">
+      <div className="relative mx-auto w-full min-w-0 max-w-xl">
         <div
           aria-hidden="true"
           className="absolute -right-3 -top-3 h-24 w-24 rounded-full bg-amber-200 sm:-right-5 sm:-top-5 sm:h-32 sm:w-32"

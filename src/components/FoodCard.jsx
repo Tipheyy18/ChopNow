@@ -1,3 +1,5 @@
+import Button from './Button.jsx'
+
 function FoodCard({ meal }) {
   const { description, image, imageAlt, name, price, restaurant } = meal
 
@@ -19,13 +21,12 @@ function FoodCard({ meal }) {
         </p>
         <div className="mt-5 flex items-center justify-between gap-3">
           <p className="font-bold text-stone-900">{price}</p>
-          <button
-            aria-label={`Add ${name} to cart`}
-            className="rounded-full bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
-            type="button"
+          <Button
+            ariaLabel={`Add ${name} to cart`}
+            size="small"
           >
             Add to Cart
-          </button>
+          </Button>
         </div>
       </div>
     </article>

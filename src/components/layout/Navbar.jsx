@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Button from '../Button.jsx'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -76,20 +77,21 @@ function Navbar() {
             </li>
           ))}
           <li>
-            <button
-              className="w-full rounded-full px-4 py-2 text-left text-sm font-semibold text-stone-700 hover:bg-orange-50 md:w-auto md:text-center"
+            <Button
+              className="w-full md:w-auto md:justify-start"
               onClick={closeMenu}
-              type="button"
+              size="small"
+              variant="subtle"
             >
               Login
-            </button>
+            </Button>
           </li>
           <li>
-            <button
-              aria-label="Shopping cart"
-              className="flex w-full items-center gap-2 rounded-full bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 md:w-auto"
+            <Button
+              ariaLabel="Shopping cart"
+              className="w-full md:w-auto"
               onClick={closeMenu}
-              type="button"
+              size="small"
             >
               <svg
                 aria-hidden="true"
@@ -108,7 +110,7 @@ function Navbar() {
                 <circle cx="18" cy="20" r="1" fill="currentColor" />
               </svg>
               Cart
-            </button>
+            </Button>
           </li>
         </ul>
       </nav>

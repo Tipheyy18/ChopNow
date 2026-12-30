@@ -27,6 +27,7 @@ npm run lint
 src/
   assets/                Images and other imported assets
   components/
+    Button.jsx           Shared button and link styles
     CategoryCard.jsx     Reusable food category card
     FoodCard.jsx         Reusable featured meal card
     RestaurantCard.jsx  Reusable restaurant card

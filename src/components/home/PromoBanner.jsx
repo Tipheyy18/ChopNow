@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Button from '../Button.jsx'
 
 function PromoBanner() {
   return (
@@ -22,9 +22,10 @@ function PromoBanner() {
             Discover a local favourite and enjoy a little extra on your first
             order.
           </p>
-          <Link
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-orange-800 transition hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          <Button
+            className="mt-7"
             to="/#explore-food"
+            variant="light"
           >
             Explore meals
             <svg
@@ -41,7 +42,7 @@ function PromoBanner() {
                 strokeWidth="1.8"
               />
             </svg>
-          </Link>
+          </Button>
         </div>
         <div className="relative min-h-64 md:min-h-full">
           <img
