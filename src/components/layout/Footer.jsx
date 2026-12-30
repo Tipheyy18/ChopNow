@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'Explore food', to: '/explore-food' },
-  { label: 'Restaurants', to: '/#restaurants' },
+  { label: 'Restaurants', to: '/restaurants' },
   { label: 'About us', to: '/#about' },
 ]
 

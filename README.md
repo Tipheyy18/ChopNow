@@ -28,6 +28,7 @@ src/
   assets/                Images and other imported assets
   data/
     meals.js             Sample meal data shared by the homepage and menu
+    restaurants.js       Sample restaurant data shared by the homepage and listing
   components/
     Button.jsx           Shared button and link styles
     CategoryCard.jsx     Reusable food category card
@@ -43,9 +44,10 @@ src/
     layout/
       Footer.jsx         Shared site footer
       Navbar.jsx         Shared site navigation
-    pages/
-      ExploreFoodPage.jsx  Menu with local search and category filters
-      HomePage.jsx         Homepage sections
+  pages/
+    ExploreFoodPage.jsx    Menu with local search and category filters
+    HomePage.jsx           Homepage sections
+    RestaurantsPage.jsx    Restaurant list with local search and cuisine filters
   App.jsx                Main page composition
   index.css              Tailwind import and global styles
   main.jsx               React entry point and router provider
@@ -66,6 +68,5 @@ vite.config.js           Vite, React, and Tailwind plugin configuration
 
 ## Phase 2: Food menu
 
-The Explore Food page uses local sample data. Search matches meal names,
-descriptions, restaurants, and categories; category chips filter the same list.
-No API or cart behavior is connected yet.
+Explore Food and Restaurants use local sample data. Their search and filter
+controls run in the browser; no API or cart behavior is connected yet.

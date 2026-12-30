@@ -5,7 +5,7 @@ import Button from '../Button.jsx'
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Explore Food', to: '/explore-food' },
-  { label: 'Restaurants', to: '/#restaurants' },
+  { label: 'Restaurants', to: '/restaurants' },
   { label: 'About Us', to: '/#about' },
 ]
 
