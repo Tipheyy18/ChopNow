@@ -29,11 +29,13 @@ src/
   components/
     CategoryCard.jsx     Reusable food category card
     FoodCard.jsx         Reusable featured meal card
+    RestaurantCard.jsx  Reusable restaurant card
     SectionHeading.jsx   Shared heading layout for homepage sections
     home/
       CategorySection.jsx      Data-driven food category grid
       FeaturedMealsSection.jsx Static sample meals and featured-food grid
       HeroSection.jsx          Homepage headline, search-bar visual, and food image
+      PopularRestaurantsSection.jsx Static restaurant listings and delivery details
     layout/
       Navbar.jsx         Shared site navigation
   App.jsx                Main page composition
