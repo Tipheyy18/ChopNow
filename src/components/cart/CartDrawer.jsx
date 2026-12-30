@@ -93,7 +93,7 @@ function CartDrawer({ isOpen, onClose }) {
             </h2>
           </div>
           <button
-            aria-label="Close cart"
+            aria-label={isCheckout ? 'Close order summary' : 'Close cart'}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
             onClick={closeDrawer}
             type="button"

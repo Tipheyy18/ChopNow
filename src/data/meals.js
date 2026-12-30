@@ -5,7 +5,7 @@ export const meals = [
     category: 'Rice',
     description: 'Smoky party jollof served with tender grilled chicken.',
     price: 4500,
-    restaurant: 'Mama T’s Kitchen',
+    restaurant: "Mama T's Kitchen",
     image:
       'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=900&q=85',
     imageAlt: 'A colourful bowl of rice served with fresh ingredients',
@@ -16,7 +16,7 @@ export const meals = [
     category: 'Burgers',
     description: 'A juicy beef patty, melted cheese, and crisp lettuce.',
     price: 5200,
-    restaurant: 'Stack House',
+    restaurant: 'The Burger Yard',
     image:
       'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85',
     imageAlt: 'A freshly made burger with lettuce and tomato',
@@ -60,7 +60,7 @@ export const meals = [
     category: 'Snacks',
     description: 'Soft, golden Nigerian dough bites made for sharing.',
     price: 1800,
-    restaurant: 'Mama T’s Kitchen',
+    restaurant: "Mama T's Kitchen",
     image:
       'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=900&q=85',
     imageAlt: 'Freshly baked golden bite-sized pastries',

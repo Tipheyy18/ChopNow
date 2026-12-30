@@ -72,14 +72,19 @@ vite.config.js           Vite, React, and Tailwind plugin configuration
 - `tailwindcss` provides utility CSS classes; `@tailwindcss/vite` connects it to
   Vite.
 - `react-router-dom` provides client-side navigation for the homepage, menu,
-  restaurant, cart, and checkout routes.
+  restaurant, and checkout routes. The old `/cart` URL redirects home; cart
+  actions are handled in the shared drawer.
 - `oxlint` runs the project's code-quality checks.
 
-## Phase 2: Food menu
+## Phase 2: Food and restaurant browsing
 
-Explore Food and Restaurants use local sample data. Their search and filter
-controls run in the browser. The cart is client-side and persists in
-localStorage. Checkout shows a sample delivery fee and local confirmation;
-customer details and orders are not sent to a server or persisted in browser
+Explore Food and Restaurants use local sample data. Search and filter controls
+run in the browser, and the homepage search opens the menu with its query.
+
+## Phase 3: Cart and checkout
+
+The cart drawer supports quantity changes and persists cart items in
+localStorage. Checkout shows a sample delivery fee and a demo confirmation.
+Customer details and orders are not sent to a server or persisted in browser
 storage, and payments are not processed. API integration remains for a later
 phase.

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import FoodCard from '../components/FoodCard.jsx'
 import { meals } from '../data/meals.js'
@@ -6,7 +7,8 @@ import { meals } from '../data/meals.js'
 const categories = ['All', 'Rice', 'Burgers', 'Pizza', 'Chicken', 'Drinks', 'Snacks']
 
 function ExploreFoodPage() {
-  const [searchTerm, setSearchTerm] = useState('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const searchTerm = searchParams.get('search') ?? ''
   const [selectedCategory, setSelectedCategory] = useState('All')
   const normalizedSearch = searchTerm.trim().toLowerCase()
 
@@ -29,7 +31,7 @@ function ExploreFoodPage() {
   })
 
   function clearFilters() {
-    setSearchTerm('')
+    setSearchParams({}, { replace: true })
     setSelectedCategory('All')
   }
 
@@ -71,7 +73,10 @@ function ExploreFoodPage() {
             className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm text-stone-900 outline-none placeholder:text-stone-400"
             id="menu-search"
             name="menu-search"
-            onChange={(event) => setSearchTerm(event.target.value)}
+            onChange={(event) => {
+              const value = event.target.value
+              setSearchParams(value ? { search: value } : {}, { replace: true })
+            }}
             placeholder="Try jollof rice or grilled chicken..."
             type="search"
             value={searchTerm}

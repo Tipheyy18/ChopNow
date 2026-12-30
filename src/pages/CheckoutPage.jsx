@@ -56,7 +56,7 @@ function CheckoutPage({ onOpenOrderSummary }) {
             ✓
           </span>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.16em] text-orange-700">
-           order complete
+            Demo order complete
           </p>
           <h1
             className="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl"
@@ -65,9 +65,10 @@ function CheckoutPage({ onOpenOrderSummary }) {
             Thank you, {orderConfirmation.customerName}!
           </h1>
           <p className="mx-auto mt-3 max-w-xl leading-7 text-stone-600">
-            Your order includes {orderConfirmation.itemCount}{' '}
+            Your demo order includes {orderConfirmation.itemCount}{' '}
             {orderConfirmation.itemCount === 1 ? 'item' : 'items'}, for a total
-            of {formatNaira(orderConfirmation.total)}.
+            of {formatNaira(orderConfirmation.total)}. No order was sent and no
+            payment was taken.
           </p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Button to="/explore-food" variant="dark">
@@ -202,13 +203,17 @@ function CheckoutPage({ onOpenOrderSummary }) {
             </div>
           </section>
 
+          <p className="rounded-xl bg-stone-50 px-4 py-3 text-sm leading-6 text-stone-600">
+            This is a frontend demo. Your details are not sent to a server or
+            saved in browser storage, and no payment is processed.
+          </p>
           {formError && (
             <p className="text-sm text-red-700" role="alert">
               {formError}
             </p>
           )}
           <Button className="w-full sm:w-auto" type="submit" variant="dark">
-            Place order
+            Place demo order
           </Button>
         </form>
 

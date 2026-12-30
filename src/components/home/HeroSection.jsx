@@ -1,6 +1,20 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Button from '../Button.jsx'
 
 function HeroSection() {
+  const [searchTerm, setSearchTerm] = useState('')
+  const navigate = useNavigate()
+
+  function handleSearch(event) {
+    event.preventDefault()
+    const query = searchTerm.trim()
+
+    navigate(
+      query ? `/explore-food?search=${encodeURIComponent(query)}` : '/explore-food',
+    )
+  }
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -23,8 +37,9 @@ function HeroSection() {
           straight to the good part.
         </p>
 
-        <div
+        <form
           className="mt-8 flex max-w-xl items-center gap-3 rounded-2xl border border-stone-200 bg-white p-2 shadow-sm focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-100"
+          onSubmit={handleSearch}
           role="search"
         >
           <svg
@@ -44,16 +59,18 @@ function HeroSection() {
             className="min-w-0 flex-1 border-0 bg-transparent py-3 text-sm text-stone-900 outline-none placeholder:text-stone-400"
             id="food-search"
             name="food-search"
+            onChange={(event) => setSearchTerm(event.target.value)}
             placeholder="Try jollof rice, grilled chicken..."
             type="search"
+            value={searchTerm}
           />
           <button
             className="shrink-0 rounded-xl bg-orange-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-700 sm:px-6"
-            type="button"
+            type="submit"
           >
             Search
           </button>
-        </div>
+        </form>
         <Button
           className="mt-5"
           to="/explore-food"
