@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../Button.jsx'
+import { useCart } from '../../context/CartContext.jsx'
 
 const navLinks = [
   { label: 'Home', to: '/' },
@@ -11,6 +12,7 @@ const navLinks = [
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { itemCount } = useCart()
 
   function closeMenu() {
     setIsMenuOpen(false)
@@ -88,10 +90,13 @@ function Navbar() {
           </li>
           <li>
             <Button
-              ariaLabel="Shopping cart"
+              ariaLabel={`Shopping cart, ${itemCount} ${
+                itemCount === 1 ? 'item' : 'items'
+              }`}
               className="w-full md:w-auto"
               onClick={closeMenu}
               size="small"
+              to="/cart"
             >
               <svg
                 aria-hidden="true"
@@ -109,7 +114,10 @@ function Navbar() {
                 <circle cx="10" cy="20" r="1" fill="currentColor" />
                 <circle cx="18" cy="20" r="1" fill="currentColor" />
               </svg>
-              Cart
+              <span>Cart</span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
+                {itemCount}
+              </span>
             </Button>
           </li>
         </ul>

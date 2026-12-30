@@ -1,7 +1,10 @@
 import Button from './Button.jsx'
+import { useCart } from '../context/CartContext.jsx'
+import { formatNaira } from '../utils/formatNaira.js'
 
 function FoodCard({ meal }) {
-  const { description, image, imageAlt, name, price, restaurant } = meal
+  const { addToCart } = useCart()
+  const { description, id, image, imageAlt, name, price, restaurant } = meal
 
   return (
     <article className="group overflow-hidden rounded-3xl border border-stone-200 bg-white transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-900/5">
@@ -20,9 +23,10 @@ function FoodCard({ meal }) {
           From <span className="font-medium text-stone-700">{restaurant}</span>
         </p>
         <div className="mt-5 flex items-center justify-between gap-3">
-          <p className="font-bold text-stone-900">{price}</p>
+          <p className="font-bold text-stone-900">{formatNaira(price)}</p>
           <Button
             ariaLabel={`Add ${name} to cart`}
+            onClick={() => addToCart(id)}
             size="small"
           >
             Add to Cart

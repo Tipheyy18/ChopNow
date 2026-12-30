@@ -1,7 +1,8 @@
 # ChopNow
 
 ChopNow is a React food-delivery interface built with Vite. Phase 1's homepage
-UI is in place, and Phase 2 is beginning with a local, filterable food menu.
+and Phase 2's local menu and restaurant listings are in place. Phase 3 is
+underway with a client-side cart.
 
 ## Getting started
 
@@ -29,6 +30,10 @@ src/
   data/
     meals.js             Sample meal data shared by the homepage and menu
     restaurants.js       Sample restaurant data shared by the homepage and listing
+  context/
+    CartContext.jsx      Cart state and localStorage persistence
+  utils/
+    formatNaira.js       Shared Naira price formatting
   components/
     Button.jsx           Shared button and link styles
     CategoryCard.jsx     Reusable food category card
@@ -45,6 +50,7 @@ src/
       Footer.jsx         Shared site footer
       Navbar.jsx         Shared site navigation
   pages/
+    CartPage.jsx           Cart items, quantities, and subtotal
     ExploreFoodPage.jsx    Menu with local search and category filters
     HomePage.jsx           Homepage sections
     RestaurantsPage.jsx    Restaurant list with local search and cuisine filters
@@ -62,11 +68,12 @@ vite.config.js           Vite, React, and Tailwind plugin configuration
 - `@vitejs/plugin-react` enables React support in Vite.
 - `tailwindcss` provides utility CSS classes; `@tailwindcss/vite` connects it to
   Vite.
-- `react-router-dom` provides client-side navigation; `BrowserRouter` is set up
-  at the application entry point for routes added later.
+- `react-router-dom` provides client-side navigation for the homepage, menu,
+  restaurant, and cart routes.
 - `oxlint` runs the project's code-quality checks.
 
 ## Phase 2: Food menu
 
 Explore Food and Restaurants use local sample data. Their search and filter
-controls run in the browser; no API or cart behavior is connected yet.
+controls run in the browser. The cart is client-side and persists in
+localStorage; API integration and checkout are not connected yet.
