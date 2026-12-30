@@ -22,11 +22,11 @@ function Navbar() {
         className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
       >
         <Link
-          className="text-2xl font-bold tracking-tight text-orange-600"
+          className="text-2xl font-bold tracking-tight text-stone-900"
           to="/"
           onClick={closeMenu}
         >
-          ChopNow
+          Chop<span className="text-orange-600">Now</span>
         </Link>
         <button
           aria-controls="primary-navigation"

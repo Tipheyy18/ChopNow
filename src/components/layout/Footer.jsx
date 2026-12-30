@@ -92,9 +92,6 @@ function Footer() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs leading-5 text-stone-500">
-            Contact details and social links are placeholders for this demo.
-          </p>
         </nav>
       </div>
 
