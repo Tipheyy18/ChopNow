@@ -3,6 +3,7 @@ import HeroSection from './components/home/HeroSection.jsx'
 import CategorySection from './components/home/CategorySection.jsx'
 import FeaturedMealsSection from './components/home/FeaturedMealsSection.jsx'
 import PopularRestaurantsSection from './components/home/PopularRestaurantsSection.jsx'
+import PromoBanner from './components/home/PromoBanner.jsx'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <CategorySection />
         <FeaturedMealsSection />
         <PopularRestaurantsSection />
+        <PromoBanner />
       </main>
     </>
   )

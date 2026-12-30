@@ -36,6 +36,7 @@ src/
       FeaturedMealsSection.jsx Static sample meals and featured-food grid
       HeroSection.jsx          Homepage headline, search-bar visual, and food image
       PopularRestaurantsSection.jsx Static restaurant listings and delivery details
+      PromoBanner.jsx          Sample offer banner and food-section link
     layout/
       Navbar.jsx         Shared site navigation
   App.jsx                Main page composition
