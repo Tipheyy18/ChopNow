@@ -38,6 +38,7 @@ src/
       PopularRestaurantsSection.jsx Static restaurant listings and delivery details
       PromoBanner.jsx          Sample offer banner and food-section link
     layout/
+      Footer.jsx         Shared site footer
       Navbar.jsx         Shared site navigation
   App.jsx                Main page composition
   index.css              Tailwind import and global styles

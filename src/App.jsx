@@ -4,6 +4,7 @@ import CategorySection from './components/home/CategorySection.jsx'
 import FeaturedMealsSection from './components/home/FeaturedMealsSection.jsx'
 import PopularRestaurantsSection from './components/home/PopularRestaurantsSection.jsx'
 import PromoBanner from './components/home/PromoBanner.jsx'
+import Footer from './components/layout/Footer.jsx'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <PopularRestaurantsSection />
         <PromoBanner />
       </main>
+      <Footer />
     </>
   )
 }
