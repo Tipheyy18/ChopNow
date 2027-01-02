@@ -46,10 +46,10 @@ function PromoBanner() {
         </div>
         <div className="relative min-h-64 md:min-h-full">
           <img
-            alt="A colourful spread of freshly prepared food"
+            alt="A fresh, colourful meal ready to enjoy"
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
-            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85"
           />
           <div
             aria-hidden="true"

@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import FoodCard from '../components/FoodCard.jsx'
-import { meals } from '../data/meals.js'
+import { getMeals } from '../services/catalogApi.js'
 
 const categories = ['All', 'Rice', 'Burgers', 'Pizza', 'Chicken', 'Drinks', 'Snacks']
 
@@ -10,7 +10,42 @@ function ExploreFoodPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const searchTerm = searchParams.get('search') ?? ''
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [meals, setMeals] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
   const normalizedSearch = searchTerm.trim().toLowerCase()
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadMeals() {
+      setIsLoading(true)
+      setLoadError('')
+
+      try {
+        const loadedMeals = await getMeals(controller.signal)
+
+        if (!controller.signal.aborted) {
+          setMeals(loadedMeals)
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error('Unable to load meals.', error)
+          setLoadError(
+            'We could not load the menu. Check that the local API is running, then try again.',
+          )
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadMeals()
+    return () => controller.abort()
+  }, [retryCount])
 
   const filteredMeals = meals.filter((meal) => {
     const matchesCategory =
@@ -109,31 +144,63 @@ function ExploreFoodPage() {
           })}
         </div>
 
-        <p
-          aria-live="polite"
-          className="mt-8 text-sm text-stone-500"
-          role="status"
-        >
-          Showing {filteredMeals.length}{' '}
-          {filteredMeals.length === 1 ? 'meal' : 'meals'}
-        </p>
-
-        {filteredMeals.length > 0 ? (
-          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredMeals.map((meal) => (
-              <FoodCard key={meal.name} meal={meal} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4 rounded-3xl border border-stone-200 bg-stone-50 px-6 py-12 text-center">
-            <h2 className="text-xl font-bold text-stone-900">No meals found</h2>
-            <p className="mt-2 text-sm text-stone-600">
-              Try another search or clear the current filters.
-            </p>
-            <Button className="mt-5" onClick={clearFilters} size="small" variant="subtle">
-              Clear filters
+        {isLoading ? (
+          <p className="mt-8 text-sm text-stone-500" role="status">
+            Loading meals...
+          </p>
+        ) : loadError ? (
+          <div
+            className="mt-8 rounded-3xl border border-red-200 bg-red-50 px-6 py-8"
+            role="alert"
+          >
+            <h2 className="text-xl font-bold text-stone-900">
+              Menu unavailable
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-stone-700">{loadError}</p>
+            <Button
+              className="mt-5"
+              onClick={() => setRetryCount((count) => count + 1)}
+              size="small"
+              type="button"
+            >
+              Try again
             </Button>
           </div>
+        ) : (
+          <>
+            <p
+              aria-live="polite"
+              className="mt-8 text-sm text-stone-500"
+              role="status"
+            >
+              Showing {filteredMeals.length}{' '}
+              {filteredMeals.length === 1 ? 'meal' : 'meals'}
+            </p>
+            {filteredMeals.length > 0 ? (
+              <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredMeals.map((meal) => (
+                  <FoodCard key={meal.name} meal={meal} />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-4 rounded-3xl border border-stone-200 bg-stone-50 px-6 py-12 text-center">
+                <h2 className="text-xl font-bold text-stone-900">
+                  No meals found
+                </h2>
+                <p className="mt-2 text-sm text-stone-600">
+                  Try another search or clear the current filters.
+                </p>
+                <Button
+                  className="mt-5"
+                  onClick={clearFilters}
+                  size="small"
+                  variant="subtle"
+                >
+                  Clear filters
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </main>

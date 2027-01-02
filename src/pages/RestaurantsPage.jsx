@@ -1,17 +1,52 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from '../components/Button.jsx'
 import RestaurantCard from '../components/RestaurantCard.jsx'
-import { restaurants } from '../data/restaurants.js'
-
-const cuisineTypes = [
-  'All',
-  ...new Set(restaurants.map((restaurant) => restaurant.cuisineCategory)),
-]
+import { getRestaurants } from '../services/catalogApi.js'
 
 function RestaurantsPage() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCuisine, setSelectedCuisine] = useState('All')
+  const [restaurants, setRestaurants] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
   const normalizedSearch = searchTerm.trim().toLowerCase()
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadRestaurants() {
+      setIsLoading(true)
+      setLoadError('')
+
+      try {
+        const loadedRestaurants = await getRestaurants(controller.signal)
+
+        if (!controller.signal.aborted) {
+          setRestaurants(loadedRestaurants)
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          console.error('Unable to load restaurants.', error)
+          setLoadError(
+            'We could not load restaurants. Check that the local API is running, then try again.',
+          )
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    loadRestaurants()
+    return () => controller.abort()
+  }, [retryCount])
+
+  const cuisineTypes = [
+    'All',
+    ...new Set(restaurants.map((restaurant) => restaurant.cuisineCategory)),
+  ]
 
   const filteredRestaurants = restaurants.filter((restaurant) => {
     const matchesCuisine =
@@ -102,41 +137,68 @@ function RestaurantsPage() {
           })}
         </div>
 
-        <p
-          aria-live="polite"
-          className="mt-8 text-sm text-stone-500"
-          role="status"
-        >
-          Showing {filteredRestaurants.length}{' '}
-          {filteredRestaurants.length === 1 ? 'restaurant' : 'restaurants'}
-        </p>
-
-        {filteredRestaurants.length > 0 ? (
-          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredRestaurants.map((restaurant) => (
-              <RestaurantCard
-                key={restaurant.name}
-                restaurant={restaurant}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-4 rounded-3xl border border-stone-200 bg-stone-50 px-6 py-12 text-center">
+        {isLoading ? (
+          <p className="mt-8 text-sm text-stone-500" role="status">
+            Loading restaurants...
+          </p>
+        ) : loadError ? (
+          <div
+            className="mt-8 rounded-3xl border border-red-200 bg-red-50 px-6 py-8"
+            role="alert"
+          >
             <h2 className="text-xl font-bold text-stone-900">
-              No restaurants found
+              Restaurants unavailable
             </h2>
-            <p className="mt-2 text-sm text-stone-600">
-              Try another search or clear the current filters.
-            </p>
+            <p className="mt-2 text-sm leading-6 text-stone-700">{loadError}</p>
             <Button
               className="mt-5"
-              onClick={clearFilters}
+              onClick={() => setRetryCount((count) => count + 1)}
               size="small"
-              variant="subtle"
+              type="button"
             >
-              Clear filters
+              Try again
             </Button>
           </div>
+        ) : (
+          <>
+            <p
+              aria-live="polite"
+              className="mt-8 text-sm text-stone-500"
+              role="status"
+            >
+              Showing {filteredRestaurants.length}{' '}
+              {filteredRestaurants.length === 1
+                ? 'restaurant'
+                : 'restaurants'}
+            </p>
+            {filteredRestaurants.length > 0 ? (
+              <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {filteredRestaurants.map((restaurant) => (
+                  <RestaurantCard
+                    key={restaurant.name}
+                    restaurant={restaurant}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="mt-4 rounded-3xl border border-stone-200 bg-stone-50 px-6 py-12 text-center">
+                <h2 className="text-xl font-bold text-stone-900">
+                  No restaurants found
+                </h2>
+                <p className="mt-2 text-sm text-stone-600">
+                  Try another search or clear the current filters.
+                </p>
+                <Button
+                  className="mt-5"
+                  onClick={clearFilters}
+                  size="small"
+                  variant="subtle"
+                >
+                  Clear filters
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </main>
