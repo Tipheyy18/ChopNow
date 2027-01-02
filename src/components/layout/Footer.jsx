@@ -5,6 +5,7 @@ const quickLinks = [
   { label: 'Explore food', to: '/explore-food' },
   { label: 'Restaurants', to: '/restaurants' },
   { label: 'About us', to: '/#about' },
+  { label: 'Partner demos', to: '/management' },
 ]
 
 const socialLinks = [

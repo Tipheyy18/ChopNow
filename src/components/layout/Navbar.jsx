@@ -83,6 +83,7 @@ function Navbar({ onCartClick }) {
               className="w-full md:w-auto md:justify-start"
               onClick={closeMenu}
               size="small"
+              to="/login"
               variant="subtle"
             >
               Login
