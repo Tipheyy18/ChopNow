@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 
 function AuthPage({ mode }) {
   const isSignUp = mode === 'signup'
+  const navigate = useNavigate()
   const [formError, setFormError] = useState('')
   const [demoMessage, setDemoMessage] = useState('')
   const [showDashboardLink, setShowDashboardLink] = useState(false)
@@ -21,12 +22,15 @@ function AuthPage({ mode }) {
       return
     }
 
+    if (!isSignUp) {
+      navigate('/account')
+      return
+    }
+
     setFormError('')
     setShowDashboardLink(true)
     setDemoMessage(
-      isSignUp
-        ? 'This is a frontend demo. No account was created and your details were not sent to a server.'
-        : 'This is a frontend demo. Sign-in is not connected, so no account was accessed.',
+      'This is a frontend demo. No account was created and your details were not sent to a server.',
     )
   }
 
@@ -149,6 +153,12 @@ function AuthPage({ mode }) {
             {isSignUp ? 'Create demo account' : 'Sign in'}
           </Button>
         </form>
+
+        {!isSignUp && (
+          <Button className="mt-4 w-full" to="/account" variant="subtle">
+            Continue as demo customer
+          </Button>
+        )}
 
         {showDashboardLink && (
           <Button className="mt-4 w-full" to="/account" variant="subtle">

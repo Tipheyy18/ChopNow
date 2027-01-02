@@ -8,7 +8,8 @@
     "dev:api": "node scripts/mock-api.js",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node scripts/server.js"
   },
   "dependencies": {
     "react": "^19.3.1",
